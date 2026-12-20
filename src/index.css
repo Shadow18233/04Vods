@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink font-body text-slate-200 antialiased;
+    background-image:
+      radial-gradient(900px 500px at 85% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+      radial-gradient(800px 500px at 0% 0%, rgba(77, 124, 255, 0.14), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-bold tracking-tight text-white;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-gold;
+  }
+  ::selection {
+    background: rgba(77, 124, 255, 0.45);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-panel/80 backdrop-blur transition duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-volt/60 hover:shadow-glow;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider transition duration-200;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-volt to-violet text-white shadow-glow hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-line bg-panel/60 text-white hover:border-volt/60 hover:bg-panel2;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-panel2 px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+  .chip-accent {
+    @apply border-volt/40 bg-volt/10 text-blue-200;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-panel2 px-3.5 py-2.5 text-white placeholder:text-slate-500 focus:border-volt focus:outline-none focus:ring-2 focus:ring-volt/40;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .skeleton {
+    @apply rounded-xl bg-[length:200%_100%] bg-gradient-to-r from-panel via-panel2 to-panel animate-shimmer;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

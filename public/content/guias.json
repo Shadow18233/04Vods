@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "como-leer-la-tormenta",
+    "title": "Cómo leer la tormenta y rotar con ventaja",
+    "date": "2026-12-08",
+    "category": "Rotaciones",
+    "readMinutes": 6,
+    "summary": "Aprende a anticipar la siguiente zona y a decidir cuándo salir de tu posición con margen de sobra.",
+    "tags": [
+      "rotaciones",
+      "tormenta",
+      "mapa"
+    ],
+    "featured": true,
+    "sections": [
+      {
+        "title": "Por qué importa la tormenta",
+        "body": "La tormenta decide a dónde va toda la partida. Quien la lee antes **elige la pelea**; quien llega tarde la acepta.\n\nLa regla básica: sal antes de que te lo pida el reloj, no cuando ya te lo pide."
+      },
+      {
+        "title": "Qué mirar antes de cada zona",
+        "body": "- La posición de tu zona actual respecto a la siguiente.\n- Cuánta movilidad te queda.\n- Dónde están las ventajas del terreno (altura, cobertura).\n- Qué equipos suelen rotar por el mismo camino."
+      },
+      {
+        "title": "Un plan sencillo de rotación",
+        "body": "Decide tres cosas **antes** de que cierre la zona anterior: cuándo sales, por dónde y qué haces si te encuentras con otro equipo.\n\nSi tienes ese plan, las decisiones en caliente son mucho más fáciles."
+      }
+    ],
+    "sample": true
+  },
+  {
+    "slug": "rutina-de-edicion-diaria",
+    "title": "Rutina de edición de 15 minutos al día",
+    "date": "2026-11-30",
+    "category": "Edición",
+    "readMinutes": 5,
+    "summary": "Un calentamiento corto y repetible para ganar velocidad y precisión sin dedicar horas.",
+    "tags": [
+      "edición",
+      "práctica"
+    ],
+    "sections": [
+      {
+        "title": "La idea",
+        "body": "Es mejor practicar **15 minutos todos los días** que 2 horas un día a la semana. El cerebro aprende con la repetición frecuente."
+      },
+      {
+        "title": "Los 3 bloques",
+        "body": "- 5 minutos: ediciones básicas a velocidad cómoda.\n- 5 minutos: ediciones encadenadas, sin mirar las teclas.\n- 5 minutos: ediciones bajo presión, simulando una pelea.\n\nSube la velocidad solo cuando no falles."
+      },
+      {
+        "title": "Cómo medir si mejoras",
+        "body": "Apunta una vez a la semana cuántas ediciones completas sin fallo haces en un minuto. Lo importante es la tendencia, no un número concreto."
+      }
+    ],
+    "sample": true
+  },
+  {
+    "slug": "mentalidad-despues-de-una-mala-partida",
+    "title": "Mentalidad: cómo jugar tras una mala partida",
+    "date": "2026-11-20",
+    "category": "Mentalidad competitiva",
+    "readMinutes": 4,
+    "summary": "Hábitos concretos para cortar la espiral de enfado y que una mala partida no arruine la sesión.",
+    "tags": [
+      "mentalidad",
+      "ranked"
+    ],
+    "sections": [
+      {
+        "title": "Reconoce la señal",
+        "body": "Si empiezas a culpar al equipo, a la latencia o a la suerte, es una señal de que estás en tilt. **Pausa antes de buscar otra partida.**"
+      },
+      {
+        "title": "Protocolo de dos minutos",
+        "body": "- Levántate y bebe agua.\n- Escribe en una línea qué decisión cambiarías.\n- Define un objetivo pequeño para la siguiente partida."
+      },
+      {
+        "title": "Cuándo parar la sesión",
+        "body": "Si pierdes dos partidas seguidas por el mismo error mental, es mejor parar y volver al día siguiente. Habrás ganado más que jugando enfadado."
+      }
+    ],
+    "sample": true
+  }
+]

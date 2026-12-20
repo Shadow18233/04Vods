@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "ranked-duos-rotacion-tardia",
+    "title": "Ranked Dúos: la rotación tardía que costó el Top 1",
+    "player": "Jugador de ejemplo 1",
+    "date": "2026-12-12",
+    "rank": "Campeón",
+    "mode": "Ranked Dúos",
+    "region": "EU",
+    "season": "Temporada actual",
+    "matchType": "Ranked",
+    "result": "Top 4 · 5 eliminaciones",
+    "problem": "Rotaciones",
+    "summary": "Buena primera mitad de partida, pero la decisión de rotar tarde dejó al dúo sin espacio para pelear en la zona 5.",
+    "errors": [
+      "Rotar con la tormenta ya cerrada y sin movilidad",
+      "Pelear en terreno bajo cuando había posición alta libre",
+      "No repartir roles: los dos miraban al mismo lado"
+    ],
+    "goodDecisions": [
+      "Buen loot inicial: armado en menos de 90 segundos",
+      "Reciclar materiales en cada pelea",
+      "Callear la información cuando había un tercer equipo"
+    ],
+    "improvements": [
+      "Marcar un punto de salida fijo antes de cada zona",
+      "Reservar movilidad para las dos últimas zonas",
+      "Asignar un jugador que vigile la tormenta"
+    ],
+    "finalTips": [
+      "Decide la rotación mientras cierra la zona anterior, no después",
+      "Antes de entrar en una pelea, pregúntate qué ganas con ella"
+    ],
+    "moments": [
+      {
+        "time": "02:10",
+        "label": "Aterrizaje y loot"
+      },
+      {
+        "time": "08:45",
+        "label": "Primera pelea ganada"
+      },
+      {
+        "time": "14:20",
+        "label": "Rotación tardía"
+      },
+      {
+        "time": "18:05",
+        "label": "Pelea final en zona baja"
+      }
+    ],
+    "tags": [
+      "rotaciones",
+      "ranked",
+      "dúos"
+    ],
+    "url": "https://www.youtube.com/watch?v=REEMPLAZA",
+    "featured": true,
+    "sample": true
+  },
+  {
+    "slug": "scrims-trios-endgame-materiales",
+    "title": "Scrims Tríos: gestión de materiales en el endgame",
+    "player": "Jugador de ejemplo 2",
+    "date": "2026-12-05",
+    "rank": "Élite",
+    "mode": "Scrims Tríos",
+    "region": "EU",
+    "season": "Temporada actual",
+    "matchType": "Scrim",
+    "result": "Top 2",
+    "problem": "Endgame",
+    "summary": "Partida muy sólida hasta la última zona, donde el equipo llegó con pocos materiales y perdió la iniciativa.",
+    "errors": [
+      "Gastar materiales en peleas que no hacían falta",
+      "No farmear mientras se esperaba la zona",
+      "Cambiar de plan en mitad de la pelea final"
+    ],
+    "goodDecisions": [
+      "Comunicación clara durante todo el scrim",
+      "Buen uso de la cobertura natural del mapa"
+    ],
+    "improvements": [
+      "Fijar un mínimo de materiales antes de la zona 6",
+      "Farmear en cada pausa de la tormenta",
+      "Acordar un plan A y un plan B para el endgame"
+    ],
+    "finalTips": [
+      "Los materiales son vida: trátalos como tal",
+      "Llega al endgame con más recursos que tus rivales, no con más prisa"
+    ],
+    "moments": [
+      {
+        "time": "05:30",
+        "label": "Primera zona controlada"
+      },
+      {
+        "time": "16:10",
+        "label": "Se acaban los materiales"
+      },
+      {
+        "time": "21:40",
+        "label": "Pelea final"
+      }
+    ],
+    "tags": [
+      "endgame",
+      "materiales",
+      "tríos"
+    ],
+    "url": "https://www.youtube.com/watch?v=REEMPLAZA",
+    "featured": true,
+    "sample": true
+  },
+  {
+    "slug": "torneo-solo-aim-peleas-cercanas",
+    "title": "Torneo en solitario: aim y peleas cercanas",
+    "player": "Jugador de ejemplo 3",
+    "date": "2026-11-28",
+    "rank": "Unreal",
+    "mode": "Torneo Solo",
+    "region": "NAC",
+    "season": "Temporada anterior",
+    "matchType": "Torneo",
+    "result": "Top 12",
+    "problem": "Aim",
+    "summary": "Gran lectura del mapa, pero se pierden demasiadas peleas a corta distancia por precipitación al apuntar.",
+    "errors": [
+      "Disparar antes de tener la mira bien colocada",
+      "Cambiar de arma en mitad de la pelea sin necesidad"
+    ],
+    "goodDecisions": [
+      "Posicionamiento previo muy bueno",
+      "Control de la información de los rivales cercanos",
+      "Buenos reinicios tras perder una pelea"
+    ],
+    "improvements": [
+      "Practicar rutinas de puntería a corta distancia",
+      "Respirar y colocar la mira antes del primer disparo"
+    ],
+    "finalTips": [
+      "Ganar la primera bala vale más que ganar las siguientes cinco"
+    ],
+    "moments": [
+      {
+        "time": "03:50",
+        "label": "Pelea perdida a 8 metros"
+      },
+      {
+        "time": "11:25",
+        "label": "Buen reinicio"
+      }
+    ],
+    "tags": [
+      "aim",
+      "torneo",
+      "solo"
+    ],
+    "url": "https://www.youtube.com/watch?v=REEMPLAZA",
+    "sample": true
+  },
+  {
+    "slug": "arena-solo-decisiones-zona-3",
+    "title": "Arena en solitario: decisiones en la zona 3",
+    "player": "Jugador de ejemplo 4",
+    "date": "2026-11-15",
+    "rank": "Diamante",
+    "mode": "Arena Solo",
+    "region": "EU",
+    "season": "Temporada anterior",
+    "matchType": "Casual",
+    "result": "Top 20",
+    "problem": "Toma de decisiones",
+    "summary": "Se juega con muchas ganas de pelear y poca información. Pequeños cambios de enfoque subirían los puntos de golpe.",
+    "errors": [
+      "Entrar a peleas sin saber cuántos rivales había",
+      "Rotar por el borde de la zona sin cobertura"
+    ],
+    "goodDecisions": [
+      "Buena velocidad de construcción",
+      "Reciclar materiales con eficacia"
+    ],
+    "improvements": [
+      "Mirar el mapa antes de cada decisión importante",
+      "Elegir las peleas en lugar de aceptar todas"
+    ],
+    "finalTips": [
+      "Pelear menos y mejor suele subir más puntos que pelear mucho"
+    ],
+    "moments": [
+      {
+        "time": "06:15",
+        "label": "Pelea innecesaria"
+      },
+      {
+        "time": "13:00",
+        "label": "Rotación sin cobertura"
+      }
+    ],
+    "tags": [
+      "decisiones",
+      "arena"
+    ],
+    "url": "https://www.youtube.com/watch?v=REEMPLAZA",
+    "sample": true
+  }
+]
