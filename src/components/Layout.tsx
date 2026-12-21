@@ -20,7 +20,9 @@ export default function Layout() {
       </a>
       <Navbar />
       <main id="contenido" className="min-h-[70vh] pt-20">
-        <Outlet />
+        <div key={pathname} className="animate-fade">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <BackToTop />

@@ -22,11 +22,13 @@ export default {
       },
       keyframes: {
         rise: { from: { opacity: "0", transform: "translateY(14px)" }, to: { opacity: "1", transform: "none" } },
+        fade: { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } },
         shimmer: { from: { backgroundPosition: "200% 0" }, to: { backgroundPosition: "-200% 0" } },
       },
       animation: {
         rise: "rise .6s ease-out both",
         shimmer: "shimmer 1.8s linear infinite",
+        fade: "fade .35s ease-out both",
       },
     },
   },

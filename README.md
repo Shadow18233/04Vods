@@ -323,3 +323,32 @@ todo lo que hay en `src` y `public` es visible para cualquiera que abra la web.
 
 **Cambiar la identidad visual:** los colores están en `tailwind.config.js` (`volt` azul, `violet` morado, `gold` acento,
 `ink` fondo) y las fuentes en `index.html` y `tailwind.config.js`.
+
+---
+
+## 10. Aviso automático a Discord cuando subes una review
+
+Cada vez que añades una VOD review, guía o vídeo nuevo, la web puede avisar sola en un canal de tu Discord (con título, resumen y enlace). Es gratis y solo funciona si el código está en **GitHub**.
+
+1. En Discord: canal donde quieras los avisos → ⚙️ **Editar canal** → **Integraciones** → **Webhooks** → **Nuevo webhook** → **Copiar URL del webhook**.
+2. En GitHub, en tu repositorio: **Settings → Secrets and variables → Actions**.
+   - Pestaña **Secrets** → **New repository secret**: nombre `DISCORD_WEBHOOK_URL`, valor: la URL copiada.
+   - Pestaña **Variables** → **New repository variable**: nombre `SITE_URL`, valor: la dirección de tu web (por ejemplo `https://04vods.netlify.app`, sin barra al final).
+3. Listo. Cuando subas cambios en `public/content/*.json`, la acción «Anunciar en Discord» espera unos 150 segundos (para que la web ya esté publicada) y envía el aviso.
+
+Importante:
+- **Nunca pegues la URL del webhook en un archivo ni en un chat.** Quien la tenga puede escribir en tu canal. Si se filtra, bórrala en Discord y crea otra.
+- Los contenidos con `"sample": true` no se anuncian.
+- Solo se anuncian elementos **nuevos** (un slug que no existía antes). Editar uno existente no envía nada.
+- Si no configuras el secreto, la acción no hace nada y no da error.
+- Se probó el script en modo simulación, pero el envío real a Discord depende de tu webhook: haz una prueba subiendo una review de prueba y bórrala después.
+
+## 11. Revisión automática del contenido
+
+Antes de cada publicación se ejecuta `scripts/validate-content.mjs`. Comprueba comas, campos obligatorios, fechas (`AAAA-MM-DD`), enlaces, tiempos (`03:25`) y slugs repetidos. Si algo falla, explica en español qué archivo y qué elemento, y **no publica**: tu web sigue online con la versión anterior hasta que lo arregles. En tu ordenador puedes lanzarlo con `npm run validate`.
+
+## 12. Extras opcionales
+
+- **Feed RSS** (`/feed.xml`) y **sitemap**: se generan solos si defines la variable `SITE_URL` al compilar (en Netlify: Site configuration → Environment variables).
+- **Estadísticas de visitas sin cookies**: crea una cuenta gratis en goatcounter.com y escribe tu código en `goatcounter` dentro de `src/config/site.ts`. Si lo dejas vacío no se carga nada.
+- **Aspecto**: portadas generadas con línea de tiempo para cada VOD, logo propio, transiciones suaves entre páginas, botones de compartir, navegación anterior/siguiente entre reviews y la sección «Cómo hacemos una review» (se edita en `about.method`).

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
+import { sortByDate, useContent } from "../lib/useContent";
+import type { Vod } from "../lib/types";
 
 const links = [
   { to: "/", label: "Inicio", end: true },
@@ -15,6 +17,9 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const vods = useContent<Vod[]>("vod-reviews.json");
+  const latest = vods.data ? sortByDate(vods.data)[0] : undefined;
+  const latestTo = latest ? `/vod-reviews/${latest.slug}` : "/vod-reviews";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -48,7 +53,7 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
-          <NavLink to="/vod-reviews" className="btn btn-primary ml-3 !px-4 !py-2">
+          <NavLink to={latestTo} className="btn btn-primary ml-3 !px-4 !py-2">
             Lo más reciente
           </NavLink>
         </nav>

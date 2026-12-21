@@ -8,8 +8,8 @@ export const socialList = [
   { key: "twitch", label: "Twitch", Icon: Twitch },
   { key: "tiktok", label: "TikTok", Icon: Music2 },
   { key: "x", label: "X (Twitter)", Icon: Twitter },
-  { key: "discord", label: "Discord", Icon: MessageCircle },
-  { key: "discord2", label: "Discord (segundo servidor)", Icon: MessageCircle },
+  { key: "discord", label: "Discord (404)", Icon: MessageCircle },
+  { key: "discord2", label: "Discord (trío)", Icon: MessageCircle },
 ] as const;
 
 export function SocialLinks({ size = 20 }: { size?: number }) {

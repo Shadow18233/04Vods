@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Check, ExternalLink, Lightbulb, Timer, TrendingUp, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Lightbulb, Timer, TrendingUp, X } from "lucide-react";
 import { usePageMeta } from "../lib/meta";
-import { fmtDate, useContent } from "../lib/useContent";
+import { fmtDate, sortByDate, useContent } from "../lib/useContent";
 import { toSeconds } from "../lib/media";
 import type { Vod } from "../lib/types";
 import Player from "../components/Player";
+import ShareBar from "../components/ShareBar";
 import { ErrorBox } from "../components/States";
 import NotFound from "./NotFound";
 
@@ -38,6 +39,11 @@ export default function VodDetail() {
   if (loading) return <div className="container-x py-16"><div className="skeleton h-72" aria-busy="true" /></div>;
   if (error) return <div className="container-x py-16"><ErrorBox onRetry={retry} /></div>;
   if (!v) return <NotFound />;
+
+  const ordered = sortByDate(data ?? []);
+  const idx = ordered.findIndex((x) => x.slug === v.slug);
+  const newer = idx > 0 ? ordered[idx - 1] : undefined;
+  const older = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : undefined;
 
   const info = [
     ["Jugador", v.player],
@@ -80,6 +86,23 @@ export default function VodDetail() {
           <Block icon={<Check size={20} />} title="Decisiones correctas" tone="text-emerald-300" items={v.goodDecisions} />
           <Block icon={<TrendingUp size={20} />} title="Puntos a mejorar" tone="text-blue-300" items={v.improvements} />
           <Block icon={<Lightbulb size={20} />} title="Consejos finales" tone="text-gold" items={v.finalTips} />
+          <ShareBar title={v.title} path={`/vod-reviews/${v.slug}`} label="Comparte esta review" />
+          {(newer || older) && (
+            <nav aria-label="Otras reviews" className="grid gap-4 sm:grid-cols-2">
+              {older ? (
+                <Link to={`/vod-reviews/${older.slug}`} className="card card-hover p-5">
+                  <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted"><ArrowLeft size={14} /> Review anterior</p>
+                  <p className="font-display text-lg font-bold leading-snug text-white">{older.title}</p>
+                </Link>
+              ) : <span />}
+              {newer && (
+                <Link to={`/vod-reviews/${newer.slug}`} className="card card-hover p-5 sm:text-right">
+                  <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted sm:justify-end">Review más reciente <ArrowRight size={14} /></p>
+                  <p className="font-display text-lg font-bold leading-snug text-white">{newer.title}</p>
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

@@ -1,12 +1,11 @@
-import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Check, Clock, Link2, Send, Share2 } from "lucide-react";
-import { site } from "../config/site";
+import { ArrowLeft, Clock } from "lucide-react";
 import { usePageMeta } from "../lib/meta";
 import { fmtDate, useContent } from "../lib/useContent";
 import { RichText, readingTime } from "../lib/richtext";
 import type { Guide } from "../lib/types";
 import Player from "../components/Player";
+import ShareBar from "../components/ShareBar";
 import Thumb from "../components/Thumb";
 import { ErrorBox } from "../components/States";
 import NotFound from "./NotFound";
@@ -16,7 +15,6 @@ const anchor = (i: number) => `seccion-${i + 1}`;
 export default function GuideDetail() {
   const { slug } = useParams();
   const { data, loading, error, retry } = useContent<Guide[]>("guias.json");
-  const [copied, setCopied] = useState(false);
   const g = data?.find((x) => x.slug === slug);
   usePageMeta(g ? g.title : "Guía", g ? g.summary : "Guía de Fortnite competitivo.");
 
@@ -25,20 +23,6 @@ export default function GuideDetail() {
   if (!g) return <NotFound />;
 
   const mins = g.readMinutes ?? readingTime(g.sections.map((s) => s.body).join(" "));
-  const pageUrl = (site.url ? `${site.url}${import.meta.env.BASE_URL.replace(/\/$/, "")}/guias/${g.slug}` : window.location.href);
-  const text = encodeURIComponent(g.title);
-  const u = encodeURIComponent(pageUrl);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(pageUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.prompt("Copia este enlace:", pageUrl);
-    }
-  };
-
   const goTo = (i: number) => document.getElementById(anchor(i))?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
@@ -97,19 +81,7 @@ export default function GuideDetail() {
             </section>
           ))}
 
-          <section className="card flex flex-wrap items-center justify-between gap-4 p-5" aria-label="Compartir">
-            <p className="flex items-center gap-2 font-display text-sm uppercase tracking-wider text-white">
-              <Share2 size={16} /> Comparte esta guía
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={copy} className="btn btn-ghost !px-4 !py-2">
-                {copied ? <><Check size={15} /> Copiado</> : <><Link2 size={15} /> Copiar enlace</>}
-              </button>
-              <a className="btn btn-ghost !px-4 !py-2" target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?text=${text}&url=${u}`}>X</a>
-              <a className="btn btn-ghost !px-4 !py-2" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${text}%20${u}`}>WhatsApp</a>
-              <a className="btn btn-ghost !px-4 !py-2" target="_blank" rel="noopener noreferrer" href={`https://t.me/share/url?url=${u}&text=${text}`}><Send size={14} /> Telegram</a>
-            </div>
-          </section>
+          <ShareBar title={g.title} path={`/guias/${g.slug}`} label="Comparte esta guía" />
         </div>
       </div>
     </article>

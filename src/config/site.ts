@@ -45,7 +45,7 @@ export const site = {
   goals: [
     {
       title: "Llegar a 1000 PR",
-      current: 0, // <- pon aquí tu PR actual
+      current: 145, // <- PR actual (Europa)
       target: 1000,
       unit: "PR",
       note: "Meta del año. Se actualiza a mano con los datos del tracker.",
@@ -101,12 +101,18 @@ export const site = {
     discord2: "https://discord.gg/kGYeppYbj",
   },
 
+  // ---------- ANALÍTICAS (opcional) ----------
+  // Para saber cuánta gente visita la web, gratis y sin banner de cookies:
+  // crea una cuenta en https://www.goatcounter.com y pon aquí tu código
+  // (la parte antes de ".goatcounter.com"). Déjalo vacío para no usar analíticas.
+  goatcounter: "",
+
   // ---------- CONTACTO ----------
   // Si no pones ni clave ni email, la página de contacto muestra solo tus redes.
   contact: {
     // Formulario gratis: https://web3forms.com (te mandan la clave por email)
     web3formsKey: "",
-    email: "",
+    email: "shadowww3021@gmail.com",
   },
 };
 

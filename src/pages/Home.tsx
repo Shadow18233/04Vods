@@ -65,6 +65,14 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div
+            className="absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_30%_25%,black,transparent_70%)]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(77,124,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(77,124,255,.14) 1px,transparent 1px)",
+              backgroundSize: "48px 48px",
+            }}
+          />
           <svg className="absolute right-[-8%] top-[-10%] h-[120%] w-[70%] opacity-[.18]" viewBox="0 0 400 400">
             <defs>
               <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
@@ -137,6 +145,25 @@ export default function Home() {
               ))}
             </ul>
           </Reveal>
+        </section>
+      )}
+
+      {/* CÓMO HACEMOS UNA REVIEW */}
+      {site.about.method.length > 0 && (
+        <section className="container-x pt-20">
+          <SectionTitle eyebrow="Método" title="Cómo hacemos una review" />
+          <ol className="grid gap-5 md:grid-cols-3">
+            {site.about.method.map((step, i) => (
+              <Reveal key={step} delay={i * 80}>
+                <li className="card h-full p-6">
+                  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-volt to-violet font-display text-lg font-extrabold text-white">
+                    {i + 1}
+                  </span>
+                  <p className="text-slate-200">{step}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
         </section>
       )}
 

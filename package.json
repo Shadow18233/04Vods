@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "validate": "node scripts/validate-content.mjs",
+    "build": "node scripts/validate-content.mjs && tsc --noEmit && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "check": "tsc --noEmit"
   },
